@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Runtime telemetry logs & exported genomes
+logs/
+saved_genomes/
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
