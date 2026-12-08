@@ -527,7 +527,7 @@ class Individual:
 
 
 class GPEvolutionEngine:
-    """Manages the evolutionary population, GA generational loop, fitness history, and niche diversity."""
+    """Manages the evolutionary population, GP generational loop, fitness history, and niche diversity."""
 
     def __init__(self, pop_size: int = POPULATION_SIZE, seed: Optional[int] = None) -> None:
         self.rng = random.Random(seed)

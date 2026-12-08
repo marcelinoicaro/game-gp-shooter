@@ -1,4 +1,4 @@
-"""JSONL telemetry analyzer for diagnosing and tuning GP/GA evolution sessions."""
+"""JSONL telemetry analyzer for diagnosing and tuning GP evolution sessions."""
 
 from __future__ import annotations
 

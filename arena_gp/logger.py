@@ -1,4 +1,4 @@
-"""Structured JSONL telemetry logging for GP/GA analysis and tuning."""
+"""Structured JSONL telemetry logging for GP analysis and tuning."""
 
 from __future__ import annotations
 

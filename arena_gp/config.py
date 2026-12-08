@@ -41,7 +41,7 @@ ENEMY_BULLET_RADIUS = 5
 ENEMY_CONTACT_DAMAGE = 14.0
 ENEMY_CONTACT_COOLDOWN = 0.65
 
-# Waves & Evolution (Genetic Programming + Genetic Algorithm loop)
+# Waves & Evolution (Genetic Programming loop)
 POPULATION_SIZE = 28
 WAVE_ENEMIES_BASE = 4
 WAVE_ENEMIES_MAX = 8
