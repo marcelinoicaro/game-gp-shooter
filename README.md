@@ -1,10 +1,10 @@
-# Adaptive Arena — Evolutionary Top-Down Shooter (GP + GA)
+# Adaptive Arena — Evolutionary Top-Down Shooter (Genetic Programming)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Pygame-CE](https://img.shields.io/badge/Pygame--CE-2.5%2B-00C853?logo=python&logoColor=white)
-![AI](https://img.shields.io/badge/AI-Genetic%20Programming%20%2B%20GA-FF30A8)
+![AI](https://img.shields.io/badge/AI-Genetic%20Programming-FF30A8)
 
-**Adaptive Arena** is a 2D top-down tactical neon shooter built with Python and Pygame where **every enemy is controlled by an executable Decision Tree evolved online through Genetic Programming (GP) and Genetic Algorithm (GA) mechanics** — continuously adapting to *your* personal playstyle after every wave.
+**Adaptive Arena** is a 2D top-down tactical neon shooter built with Python and Pygame where **every enemy is controlled by an executable Decision Tree evolved online through Genetic Programming (GP)** — continuously adapting to *your* personal playstyle after every wave.
 
 Instead of scripted state machines or static difficulty curves, the game records a sliding **Ghost Replay** of how you move, strafe, dash, aim, and reload, then runs fast headless evolutionary generations between waves to breed specialized counter-strategies — while displaying the **live decision tree**, **fitness curve**, and **detected player profile** right next to the arena.
 
@@ -24,16 +24,17 @@ Instead of scripted state machines or static difficulty curves, the game records
 
 ---
 
-## How the Evolutionary AI Works (GP + GA)
+## How the Evolutionary AI Works (Genetic Programming)
 
-This project combines **Genetic Programming (GP)** for evolving symbolic control programs with **Genetic Algorithm (GA)** mechanisms for population management, selection pressure, diversity preservation, and continuous parameter tuning.
+Each enemy's genome is a single **executable decision tree**, evolved by one generational **Genetic Programming** loop. The same loop evolves both the *shape* of the program (which sensors are tested, in what order, leading to which actions) and the *numeric constants* inside it (thresholds and action parameters).
 
-### How GP and GA Work Together Here
+### What Evolves and How
 
-| Concept | Role in Adaptive Arena | Implementation |
+| Aspect | Role in Adaptive Arena | Implementation |
 | :--- | :--- | :--- |
-| **Genetic Programming (GP)** | Evolves the **variable-structure behavior program** of each enemy as a typed binary **Decision Tree** (`ConditionNode` internal nodes + `ActionNode` leaves). | Koza's **Ramped Half-and-Half** initialization, **subtree crossover**, **subtree & prune/hoist mutations**, depth clamping (`2..4`), parsimony pressure, and algebraic **intron/contradiction pruning** (`simplify_tree`). |
-| **Genetic Algorithm (GA)** | Drives the **generational evolutionary loop** and **real-valued parameter optimization** across the population of 28 individuals. | **Tournament selection** (`k=3`) with **soft fitness sharing**, **niche-aware elitism** (`4` slots), **random immigrants** (`3` per gen), and **Gaussian point mutation** on continuous thresholds and action parameters (lead time, ambush angle, target distance). |
+| **Program structure** | Evolves the **variable-structure behavior program** of each enemy as a typed binary **Decision Tree** (`ConditionNode` internal nodes + `ActionNode` leaves). | Koza's **Ramped Half-and-Half** initialization, **subtree crossover**, **subtree & prune/hoist mutations**, depth clamping (`2..4`), parsimony pressure, and algebraic **intron/contradiction pruning** (`simplify_tree`). |
+| **Numeric constants** | Fine-tunes the **real-valued constants** embedded in each tree: sensor thresholds and action parameters (lead time, ambush angle, target distance). | **Gaussian point mutation** on thresholds and parameters, clamped to each sensor's/action's valid range, alongside operator flips and node swaps. |
+| **Generational loop** | Drives selection pressure and diversity across the population of 28 individuals. | **Tournament selection** (`k=3`) with **soft fitness sharing**, **niche-aware elitism** (`4` slots), and **random immigrants** (`3` per gen). |
 
 ### Closed-Loop Adaptation Architecture
 
@@ -82,7 +83,7 @@ Between waves, the engine runs **14 headless generations** (1 generation per ren
 4. **Tournament Selection + Soft Fitness Sharing (`k=3`)**: Contenders are ranked by `fitness / (1 + 0.14 * (niche_count - 1))`, reducing overcrowding in a single strategy without penalizing the overall champion.
 5. **Subtree Crossover (`72%`)**: Swaps randomly chosen subtrees between two parents, then normalizes depth and prunes introns.
 6. **Hybrid Mutation (`36%`)**:
-   - **Point / Gaussian Gene Mutation (`48%`)**: perturbs numerical sensor thresholds or action parameters with Gaussian noise (GA-style continuous fine-tuning), flips boolean operators, or swaps a node.
+   - **Point / Gaussian Gene Mutation (`48%`)**: perturbs numerical sensor thresholds or action parameters with Gaussian noise (continuous fine-tuning of constants), flips boolean operators, or swaps a node.
    - **Subtree Mutation (`38%`)**: replaces a node with a newly grown subtree respecting depth limits.
    - **Hoist / Prune Mutation (`14%`)**: collapses a non-root condition into one of its child branches to fight bloat.
 
@@ -226,7 +227,7 @@ python -m arena_gp
 ## Telemetry Logs & Diagnostics
 
 Every match automatically writes a structured JSONL session log to `logs/session_<timestamp>.jsonl` containing:
-- `session_start`: GP/GA hyperparameters and combat balance settings
+- `session_start`: GP hyperparameters and combat balance settings
 - `wave_start` / `wave_end`: squad trees, live vs. ghost fitness, accuracy, wasted shots, wall shots, and detected player profile
 - `evolution_generation`: per-generation `avg_fitness`, `best_fitness`, unique tree ratio, average tree size/depth (bloat tracking), sensor/action distributions, and evaluation latency
 
@@ -248,8 +249,8 @@ game-gp-shooter/
 ├── arena_gp/                    # Core game & evolutionary AI package
 │   ├── __init__.py
 │   ├── __main__.py              # Supports `python -m arena_gp`
-│   ├── config.py                # Physics, wave, and GP/GA hyperparameters
-│   ├── gp.py                    # Typed GP decision trees, operators, intron pruning & GA loop
+│   ├── config.py                # Physics, wave, and GP hyperparameters
+│   ├── gp.py                    # Typed GP decision trees, operators, intron pruning & evolution loop
 │   ├── simulation.py            # Decoupled 30 Hz physics, Ghost Replay & headless evaluator
 │   ├── game.py                  # Main Pygame loop, input handling & state machine
 │   ├── ui.py                    # Neon arena renderer, overlays & Genetic Lab side panel
