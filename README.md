@@ -8,7 +8,7 @@
 
 Instead of scripted state machines or static difficulty curves, the game records a sliding **Ghost Replay** of how you move, strafe, dash, aim, and reload, then runs fast headless evolutionary generations between waves to breed specialized counter-strategies — while displaying the **live decision tree**, **fitness curve**, and **detected player profile** right next to the arena.
 
-![Adaptive Arena Gameplay — Cyber Cyan Theme](docs/images/gameplay_cyber_cyan.png)
+![Adaptive Arena Gameplay — live combat, inter-wave evolution and theme switch](docs/images/gameplay.gif)
 
 ---
 
@@ -18,9 +18,9 @@ Instead of scripted state machines or static difficulty curves, the game records
 | :---: | :---: |
 | ![Inter-Wave Evolution Summary](docs/images/evolution_wave_ready.png) | ![Synthwave Theme](docs/images/theme_synthwave.png) |
 
-| Toxic Matrix Theme (Vector Glow Mode) |
-| :---: |
-| ![Toxic Matrix Vector Glow](docs/images/theme_toxic_matrix_vector.png) |
+| Cyber Cyan Theme (Neon Sprites) | Toxic Matrix Theme (Vector Glow Mode) |
+| :---: | :---: |
+| ![Cyber Cyan Theme](docs/images/gameplay_cyber_cyan.png) | ![Toxic Matrix Vector Glow](docs/images/theme_toxic_matrix_vector.png) |
 
 ---
 
@@ -185,7 +185,7 @@ Each enemy's fitness balances aggression, precision, opportunistic timing, survi
 ### Installation
 
 ```bash
-git clone https://github.com/<your-username>/game-gp-shooter.git
+git clone https://github.com/marcelinoicaro/game-gp-shooter.git
 cd game-gp-shooter
 
 python3 -m venv .venv
